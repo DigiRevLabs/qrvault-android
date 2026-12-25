@@ -1,0 +1,1 @@
+Zero-ad, zero-tracker offline QR scanner and Wi-Fi/URL/vCard QR generator.

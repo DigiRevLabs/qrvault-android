@@ -1,0 +1,8 @@
+QRVault is a fast, 100% offline, zero-ad QR code & barcode scanner and generator built by DigiRevLabs using pure open-source CameraX and Apache-2.0 ZXing Core.
+
+Features:
+- Instant live camera QR & barcode scanning (QR, Aztec, DataMatrix, EAN-13, UPC-A, Code 128) plus gallery image decoding
+- Safe link preview showing destination host before you ever open a URL
+- Offline QR generator for URLs, Wi-Fi networks (WPA/WPA2/WEP/Open/Hidden), Plain Text, Contacts (vCard), Email, and Phone with 1-tap PNG image sharing
+- Local searchable vault with pinned favorites
+- Requests zero INTERNET permission and zero Google Play Services

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Top-left QR finder square -->
+    <path
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="4.5"
+        android:pathData="M28,28 H48 V48 H28 Z" />
+    <path android:fillColor="#00E5FF" android:pathData="M34,34 H42 V42 H34 Z" />
+    <!-- Top-right QR finder square -->
+    <path
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="4.5"
+        android:pathData="M60,28 H80 V48 H60 Z" />
+    <path android:fillColor="#00E5FF" android:pathData="M66,34 H74 V42 H66 Z" />
+    <!-- Bottom-left QR finder square -->
+    <path
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="4.5"
+        android:pathData="M28,60 H48 V80 H28 Z" />
+    <path android:fillColor="#00E5FF" android:pathData="M34,66 H42 V74 H34 Z" />
+    <!-- Bottom-right violet data modules -->
+    <path android:fillColor="#A855F7" android:pathData="M60,60 H69 V69 H60 Z" />
+    <path android:fillColor="#10B981" android:pathData="M71,71 H80 V80 H71 Z" />
+    <path android:fillColor="#00E5FF" android:pathData="M71,60 H80 V67 H71 Z" />
+    <path android:fillColor="#00E5FF" android:pathData="M60,73 H67 V80 H60 Z" />
+</vector>
