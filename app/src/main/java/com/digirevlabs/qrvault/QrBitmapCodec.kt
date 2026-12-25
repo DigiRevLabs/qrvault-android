@@ -63,8 +63,10 @@ object QrBitmapCodec {
         return try {
             val plane = image.planes.firstOrNull() ?: return null
             val buffer = plane.buffer
-            val bytes = ByteArray(buffer.remaining())
-            buffer.get(bytes)
+            val remaining = buffer.remaining()
+            val requiredSize = maxOf(remaining, plane.rowStride * image.height)
+            val bytes = ByteArray(requiredSize)
+            buffer.get(bytes, 0, remaining)
 
             val source = PlanarYUVLuminanceSource(
                 bytes,
@@ -123,3 +125,4 @@ object QrBitmapCodec {
         }
     }
 }
+

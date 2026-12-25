@@ -59,6 +59,9 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.atomic.AtomicReference
 
 private val BgObsidian = Color(0xFF0B0E14)
 private val SurfaceCard = Color(0xFF141923)
@@ -177,8 +180,13 @@ private fun ScannerTab(onScanned: (String) -> Unit) {
     var torchOn by remember { mutableStateOf(false) }
     var isPaused by remember { mutableStateOf(false) }
     var boundCamera by remember { mutableStateOf<Camera?>(null) }
-    var lastScanTime by remember { mutableLongStateOf(0L) }
-    var lastScanText by remember { mutableStateOf("") }
+    val pausedFlag = remember { AtomicBoolean(false) }
+    val lastScanTime = remember { AtomicLong(0L) }
+    val lastScanText = remember { AtomicReference("") }
+
+    LaunchedEffect(isPaused) {
+        pausedFlag.set(isPaused)
+    }
 
     val cameraPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
@@ -314,12 +322,12 @@ private fun ScannerTab(onScanned: (String) -> Unit) {
                                 .build()
                             analysis.setAnalyzer(analysisExecutor) { imageProxy ->
                                 try {
-                                    if (!isPaused) {
+                                    if (!pausedFlag.get()) {
                                         val decoded = QrBitmapCodec.decodeImageProxy(imageProxy)
                                         val now = System.currentTimeMillis()
-                                        if (!decoded.isNullOrBlank() && (decoded != lastScanText || now - lastScanTime > 2500L)) {
-                                            lastScanText = decoded
-                                            lastScanTime = now
+                                        if (!decoded.isNullOrBlank() && (decoded != lastScanText.get() || now - lastScanTime.get() > 2500L)) {
+                                            lastScanText.set(decoded)
+                                            lastScanTime.set(now)
                                             previewView.post {
                                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                                 onScanned(decoded)
@@ -784,3 +792,4 @@ private fun PayloadInspectorDialog(rawPayload: String, onDismiss: () -> Unit) {
         }
     )
 }
+
