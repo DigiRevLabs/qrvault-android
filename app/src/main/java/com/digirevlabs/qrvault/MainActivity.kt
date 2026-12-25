@@ -509,7 +509,7 @@ private fun GeneratorTab(onSaveToVault: (String) -> Unit) {
                                 if (uri != null) {
                                     onSaveToVault(payload)
                                     val intent = Intent(Intent.ACTION_SEND).apply {
-                                        type = "image/png"
+                                        this.type = "image/png"
                                         putExtra(Intent.EXTRA_STREAM, uri)
                                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                     }
