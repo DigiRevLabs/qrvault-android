@@ -63,15 +63,15 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 
-private val BgObsidian = Color(0xFF0B0E14)
-private val SurfaceCard = Color(0xFF141923)
-private val SurfaceElevated = Color(0xFF1B2230)
-private val BorderSubtle = Color(0x18FFFFFF)
-private val TextPrimary = Color(0xFFF2F5FA)
-private val TextMuted = Color(0xFF919EB4)
-private val ElectricCyan = Color(0xFF00E5FF)
-private val MintEmerald = Color(0xFF10B981)
-private val PinViolet = Color(0xFFA855F7)
+private val BgObsidian = Color(0xFF09090B)
+private val SurfaceCard = Color(0xFF111114)
+private val SurfaceElevated = Color(0xFF18181C)
+private val BorderSubtle = Color(0x14FFFFFF)
+private val TextPrimary = Color(0xFFFAFAFA)
+private val TextMuted = Color(0xFFA1A1AA)
+private val ElectricCyan = Color(0xFF22D3EE)
+private val MintEmerald = Color(0xFF34D399)
+private val PinViolet = Color(0xFF9B8AFB)
 private val SoftRose = Color(0xFFF87171)
 
 class MainActivity : ComponentActivity() {
@@ -259,7 +259,7 @@ private fun ScannerTab(onScanned: (String) -> Unit) {
                         Icon(
                             if (torchOn) Icons.Default.FlashOn else Icons.Default.FlashOff,
                             contentDescription = "Toggle Flashlight",
-                            tint = if (torchOn) Color(0xFFF59E0B) else TextMuted
+                            tint = if (torchOn) Color(0xFFE5A443) else TextMuted
                         )
                     }
                 }
